@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Menu, X, Home, Wifi, Shield, Phone, Mail, MapPin, ChevronRight, SquareMenu ,  Star, Users, Award, Clock, Sun, Quote } from "lucide-react"
+import { Menu, X, Home, Wifi, Shield, Phone, Mail, MapPin, ChevronRight, SquareMenu, Star, Users, Award, Clock, Sun, Quote } from "lucide-react"
 import emailjs from '@emailjs/browser';
 import { useRef } from 'react';
 import { Typewriter } from 'react-simple-typewriter'
@@ -20,36 +20,36 @@ export default function HardwiredSolution() {
   const formRef = useRef<HTMLFormElement>(null);
   const sectionRefs = useRef<HTMLElement[]>([])
 
-    // Assign refs to sections
+  // Assign refs to sections
   const assignSectionRef = (index: number, element: HTMLElement | null) => {
     if (element) {
       sectionRefs.current[index] = element
     }
   }
 
-const sendEmail = (e: React.FormEvent) => {
-  e.preventDefault();
+  const sendEmail = (e: React.FormEvent) => {
+    e.preventDefault();
 
-  if (!formRef.current) return;
+    if (!formRef.current) return;
 
-  emailjs
-    .sendForm(
-      "service_lnadbn7",      
-      "template_tuk8rfi",      
-      formRef.current,
-      "Gbqy2leJf67TVfjeS"       
-    )
-    .then(
-      () => {
-        alert("Message sent successfully!");
-        formRef.current?.reset();
-      },
-      (error) => {
-        alert("Failed to send message. Please try again.");
-        console.error(error);
-      }
-    );
-};
+    emailjs
+      .sendForm(
+        "service_lnadbn7",
+        "template_tuk8rfi",
+        formRef.current,
+        "Gbqy2leJf67TVfjeS"
+      )
+      .then(
+        () => {
+          alert("Message sent successfully!");
+          formRef.current?.reset();
+        },
+        (error) => {
+          alert("Failed to send message. Please try again.");
+          console.error(error);
+        }
+      );
+  };
 
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrollY, setScrollY] = useState(0)
@@ -69,22 +69,21 @@ const sendEmail = (e: React.FormEvent) => {
   }
 
   return (
-    
+
     <div className="min-h-screen bg-deep-navy text-foreground selection:bg-accent-glow selection:text-white pb-20">
-      
+
       {/* Premium Floating Header */}
       <header
-        className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 max-w-7xl w-[95%] sm:w-auto rounded-full ${
-          scrollY > 20 
-            ? "bg-surface-50/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-white/10 py-3 px-6" 
+        className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 max-w-7xl w-[95%] sm:w-auto rounded-full ${scrollY > 20
+            ? "bg-surface-50/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] border border-white/10 py-3 px-6"
             : "bg-surface-50/40 backdrop-blur-md border border-white/5 py-4 px-8"
-        }`}
+          }`}
       >
         <div className="flex items-center justify-between gap-12">
           {/* Logo + Title */}
           <div className="flex items-center space-x-3 group cursor-pointer" onClick={() => scrollToSection("home")}>
             <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-white/20 to-white/5 p-[1px]">
-               <div className="absolute inset-0 bg-accent-blue/20 group-hover:bg-accent-blue/40 transition-colors duration-500 blur-xl"></div>
+              <div className="absolute inset-0 bg-accent-blue/20 group-hover:bg-accent-blue/40 transition-colors duration-500 blur-xl"></div>
               <img
                 src="/hardwired.jpg"
                 alt="Hardwired Logo"
@@ -112,12 +111,12 @@ const sendEmail = (e: React.FormEvent) => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex">
-             <Button
-                onClick={() => scrollToSection("contact")}
-                className="bg-white text-black hover:bg-slate-200 h-9 px-5 rounded-full text-sm font-medium transition-transform hover:scale-105"
-              >
-                Get Started
-              </Button>
+            <Button
+              onClick={() => scrollToSection("contact")}
+              className="bg-white text-black hover:bg-slate-200 h-9 px-5 rounded-full text-sm font-medium transition-transform hover:scale-105"
+            >
+              Get Started
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -128,7 +127,7 @@ const sendEmail = (e: React.FormEvent) => {
 
         {/* Mobile Navigation Dropdown */}
         {isMenuOpen && (
-          <motion.nav 
+          <motion.nav
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             className="md:hidden absolute top-[calc(100%+1rem)] left-0 w-full bg-surface-50/95 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-2xl overflow-hidden"
@@ -143,12 +142,12 @@ const sendEmail = (e: React.FormEvent) => {
                   {item}
                 </button>
               ))}
-               <Button
-                  onClick={() => scrollToSection("contact")}
-                  className="w-full mt-4 bg-white text-black hover:bg-slate-200 py-6 rounded-xl font-semibold text-base"
-                >
-                  Get Started
-                </Button>
+              <Button
+                onClick={() => scrollToSection("contact")}
+                className="w-full mt-4 bg-white text-black hover:bg-slate-200 py-6 rounded-xl font-semibold text-base"
+              >
+                Get Started
+              </Button>
             </div>
           </motion.nav>
         )}
@@ -175,10 +174,10 @@ const sendEmail = (e: React.FormEvent) => {
           {/* Radial gradient mask to fade out video edges */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#050B14_100%)] opacity-80"></div>
         </div>
-        
+
         {/* Subtle grid pattern for texture */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:64px_64px] z-0 pointer-events-none"></div>
-        
+
         {/* Parallax wrapper */}
         <div
           className="container mx-auto px-4 text-center relative z-10 pt-20"
@@ -202,7 +201,7 @@ const sendEmail = (e: React.FormEvent) => {
             <span className="text-sm font-medium text-slate-300 tracking-wide uppercase">Next-Gen Integration</span>
           </motion.div> */}
 
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -221,8 +220,8 @@ const sendEmail = (e: React.FormEvent) => {
               />
             </span>
           </motion.h1>
-          
-          <motion.p 
+
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -230,8 +229,8 @@ const sendEmail = (e: React.FormEvent) => {
           >
             Transform your home with cutting-edge automation, reliable WiFi networks, and advanced security systems
           </motion.p>
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
@@ -244,7 +243,7 @@ const sendEmail = (e: React.FormEvent) => {
               Explore Services
               <ChevronRight className="ml-2 w-5 h-5 text-slate-600" />
             </Button>
-            
+
             <a
               href="/hardwiredsolutions.pdf"
               download
@@ -255,7 +254,7 @@ const sendEmail = (e: React.FormEvent) => {
             </a>
           </motion.div>
         </div>
-        
+
         {/* Bottom fade out gradient */}
         <div className="absolute bottom-0 w-full h-40 bg-gradient-to-t from-deep-navy to-transparent z-10 pointer-events-none"></div>
       </section>
@@ -333,9 +332,9 @@ const sendEmail = (e: React.FormEvent) => {
         </div>
       </section> */}
 
-{/* Premium Services Section */}
-      <section 
-        id="services" 
+      {/* Premium Services Section */}
+      <section
+        id="services"
         className="py-32 bg-deep-navy relative overflow-hidden"
         ref={(el) => assignSectionRef(1, el)}
       >
@@ -346,7 +345,7 @@ const sendEmail = (e: React.FormEvent) => {
 
         <div className="container mx-auto px-6 relative z-10 max-w-7xl">
           <div className="text-center mb-20 max-w-3xl mx-auto">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -354,19 +353,19 @@ const sendEmail = (e: React.FormEvent) => {
             >
               <span className="text-xs font-bold tracking-widest uppercase">Our Capabilities</span>
             </motion.div>
-            <motion.h2 
-               initial={{ opacity: 0, y: 20 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               viewport={{ once: true }}
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
               className="text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight"
             >
               Smart Solutions for Every Need
             </motion.h2>
-            <motion.p 
-               initial={{ opacity: 0, y: 20 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               viewport={{ once: true, margin: "-100px" }}
-               transition={{ delay: 0.1 }}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ delay: 0.1 }}
               className="text-lg text-slate-400 leading-relaxed"
             >
               Comprehensive technology solutions tailored to enhance your lifestyle and security
@@ -416,16 +415,16 @@ const sendEmail = (e: React.FormEvent) => {
                 color: "from-emerald-500 to-teal-400"
               },
             ].map((service, index) => (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                key={index} 
+                key={index}
                 className="group h-full"
               >
                 <Card className="h-full bg-surface-50 border border-white/5 rounded-2xl overflow-hidden transition-all duration-500 hover:border-white/20 hover:bg-surface-100 hover:shadow-card-hover relative">
-                  
+
                   {/* Subtle top border gradient matching the icon color */}
                   <div className={`absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r ${service.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
 
@@ -435,10 +434,10 @@ const sendEmail = (e: React.FormEvent) => {
                         {service.icon}
                       </div>
                     </div>
-                    
+
                     <h3 className="text-2xl font-bold text-white mb-3 tracking-wide">{service.title}</h3>
                     <p className="text-slate-400 mb-8 leading-relaxed text-sm flex-grow">{service.description}</p>
-                    
+
                     <ul className="space-y-3 mt-auto">
                       {service.features.map((feature, idx) => (
                         <li key={idx} className="flex items-start text-slate-300">
@@ -460,7 +459,7 @@ const sendEmail = (e: React.FormEvent) => {
       <section className="relative py-24 bg-[#02050A] border-y border-white/5 overflow-hidden">
         {/* Minimal grid lines */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:100px_100px]" />
-        
+
         <div className="container mx-auto px-6 relative z-10 max-w-7xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-y-16 gap-x-8 divide-x divide-white/5">
             {[
@@ -507,12 +506,12 @@ const sendEmail = (e: React.FormEvent) => {
         <div className="container mx-auto px-6 max-w-7xl relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div
-               initial={{ opacity: 0, x: -30 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true }}
-               transition={{ duration: 0.8 }}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
             >
-              <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight tracking-tight">Why Choose <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Hardwired Solutions?</span></h2>
+              <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6 leading-tight tracking-tight">Why Choose <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Hardwired Solutions?</span></h2>
               <p className="text-lg text-slate-400 mb-8 leading-relaxed">
                 With over 5+ years experience in smart technology integration, we deliver cutting-edge solutions that
                 enhance your lifestyle and security.
@@ -533,13 +532,13 @@ const sendEmail = (e: React.FormEvent) => {
                 ))}
               </div>
             </motion.div>
-            
-            <motion.div 
-               initial={{ opacity: 0, scale: 0.95 }}
-               whileInView={{ opacity: 1, scale: 1 }}
-               viewport={{ once: true }}
-               transition={{ duration: 0.8, delay: 0.2 }}
-               className="relative"
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="relative"
             >
               <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-[2rem] blur opacity-20"></div>
               <div className="relative bg-surface-100 border border-white/10 rounded-[2rem] p-10 md:p-14 text-white shadow-2xl overflow-hidden">
@@ -569,21 +568,21 @@ const sendEmail = (e: React.FormEvent) => {
 
           <div className="grid md:grid-cols-2 gap-8">
             <motion.div
-               initial={{ opacity: 0, y: 20 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               viewport={{ once: true }}
-               transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
             >
               <Card className="bg-surface-50 border-white/5 h-full relative overflow-hidden group hover:border-white/10 transition-colors">
-                 <div className="absolute top-0 right-0 p-6 opacity-5 transform group-hover:scale-110 transition-transform duration-500">
-                    <Quote size={80} fill="currentColor" />
-                 </div>
+                <div className="absolute top-0 right-0 p-6 opacity-5 transform group-hover:scale-110 transition-transform duration-500">
+                  <Quote size={80} fill="currentColor" />
+                </div>
                 <CardContent className="p-8 flex flex-col h-full relative z-10">
                   <div className="flex mb-6 gap-1">
-                    {[1,2,3,4,5].map(star => <Star key={star} size={16} className="text-yellow-500" fill="currentColor" />)}
+                    {[1, 2, 3, 4, 5].map(star => <Star key={star} size={16} className="text-yellow-500" fill="currentColor" />)}
                   </div>
                   <blockquote className="text-slate-300 text-lg leading-relaxed mb-8 flex-grow">
-                     "Hardwired Solutions transformed our entire home setup. From smart lighting to a rock-solid WiFi network, every detail was handled with precision and care. The team was incredibly knowledgeable and responsive — I can now control my entire house with a single tap!"
+                    "Hardwired Solutions transformed our entire home setup. From smart lighting to a rock-solid WiFi network, every detail was handled with precision and care. The team was incredibly knowledgeable and responsive — I can now control my entire house with a single tap!"
                   </blockquote>
                   <div className="flex items-center mt-auto">
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm mr-4 shadow-inner">
@@ -599,24 +598,24 @@ const sendEmail = (e: React.FormEvent) => {
             </motion.div>
 
             <motion.div
-               initial={{ opacity: 0, y: 20 }}
-               whileInView={{ opacity: 1, y: 0 }}
-               viewport={{ once: true }}
-               transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
             >
               <Card className="bg-surface-50 border-white/5 h-full relative overflow-hidden group hover:border-white/10 transition-colors">
-                 <div className="absolute top-0 right-0 p-6 opacity-5 transform group-hover:scale-110 transition-transform duration-500">
-                    <Quote size={80} fill="currentColor" />
-                 </div>
+                <div className="absolute top-0 right-0 p-6 opacity-5 transform group-hover:scale-110 transition-transform duration-500">
+                  <Quote size={80} fill="currentColor" />
+                </div>
                 <CardContent className="p-8 flex flex-col h-full relative z-10">
                   <div className="flex mb-6 gap-1">
-                    {[1,2,3,4,5].map(star => <Star key={star} size={16} className="text-yellow-500" fill="currentColor" />)}
+                    {[1, 2, 3, 4, 5].map(star => <Star key={star} size={16} className="text-yellow-500" fill="currentColor" />)}
                   </div>
                   <blockquote className="text-slate-300 text-lg leading-relaxed mb-8 flex-grow">
-                     "As a small business owner, I needed a secure and efficient IT setup. Hardwired Solutions not only delivered a flawless network but also ensured my office is protected with top-tier surveillance. Their commitment to innovation and service is unmatched."
+                    "As a small business owner, I needed a secure and efficient IT setup. Hardwired Solutions not only delivered a flawless network but also ensured my office is protected with top-tier surveillance. Their commitment to innovation and service is unmatched."
                   </blockquote>
                   <div className="flex items-center mt-auto">
-                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-white font-bold text-sm mr-4 shadow-inner">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center text-white font-bold text-sm mr-4 shadow-inner">
                       KF
                     </div>
                     <div>
@@ -654,12 +653,12 @@ const sendEmail = (e: React.FormEvent) => {
                   { icon: <Mail size={22} />, label: "Email", value: "Hardwiredsolutions99@gmail.com" },
                   { icon: <MapPin size={22} />, label: "Address", value: "H.No.413, Salem, Salvador Do Mundo, North Goa 403101" },
                 ].map((contact, index) => (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
                     viewport={{ once: true }}
-                    key={index} 
+                    key={index}
                     className="flex items-start group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-surface-100 border border-white/10 flex items-center justify-center mr-6 group-hover:bg-white/5 transition-colors flex-shrink-0 text-blue-400">
@@ -681,25 +680,25 @@ const sendEmail = (e: React.FormEvent) => {
                 <form ref={formRef} onSubmit={sendEmail} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                       <label className="text-sm font-medium text-slate-400 ml-1">First Name</label>
-                       <Input name="first_name" placeholder="John" className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all h-12 rounded-xl" />
+                      <label className="text-sm font-medium text-slate-400 ml-1">First Name</label>
+                      <Input name="first_name" placeholder="John" className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all h-12 rounded-xl" />
                     </div>
                     <div className="space-y-2">
-                       <label className="text-sm font-medium text-slate-400 ml-1">Last Name</label>
-                       <Input name="last_name" placeholder="Doe" className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all h-12 rounded-xl" />
+                      <label className="text-sm font-medium text-slate-400 ml-1">Last Name</label>
+                      <Input name="last_name" placeholder="Doe" className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all h-12 rounded-xl" />
                     </div>
                   </div>
                   <div className="space-y-2">
-                     <label className="text-sm font-medium text-slate-400 ml-1">Email Address</label>
-                     <Input name="email" placeholder="john@example.com" type="email" className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all h-12 rounded-xl" />
+                    <label className="text-sm font-medium text-slate-400 ml-1">Email Address</label>
+                    <Input name="email" placeholder="john@example.com" type="email" className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all h-12 rounded-xl" />
                   </div>
                   <div className="space-y-2">
-                     <label className="text-sm font-medium text-slate-400 ml-1">Phone Number</label>
-                     <Input name="phone" placeholder="+1 (555) 000-0000" className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all h-12 rounded-xl" />
+                    <label className="text-sm font-medium text-slate-400 ml-1">Phone Number</label>
+                    <Input name="phone" placeholder="+1 (555) 000-0000" className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all h-12 rounded-xl" />
                   </div>
                   <div className="space-y-2">
-                     <label className="text-sm font-medium text-slate-400 ml-1">Message</label>
-                     <Textarea name="message" placeholder="Tell us about your project..." rows={5} className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all rounded-xl resize-none" />
+                    <label className="text-sm font-medium text-slate-400 ml-1">Message</label>
+                    <Textarea name="message" placeholder="Tell us about your project..." rows={5} className="bg-surface-100 border-white/10 text-white placeholder:text-slate-600 focus-visible:ring-accent-blue focus-visible:ring-opacity-50 focus-visible:border-accent-blue transition-all rounded-xl resize-none" />
                   </div>
                   <Button type="submit" className="w-full bg-white text-black hover:bg-slate-200 h-14 rounded-xl text-lg font-semibold transition-all duration-300 transform hover:scale-[1.01] mt-4">
                     Send Message
@@ -731,7 +730,7 @@ const sendEmail = (e: React.FormEvent) => {
               </div>
               <p className="text-sm leading-relaxed text-slate-500 font-medium">Your trusted partner for smart home technology and security solutions.</p>
             </div>
-            
+
             <div>
               <h4 className="font-semibold text-white mb-6 uppercase tracking-wider text-sm">Services</h4>
               <ul className="space-y-4 text-sm font-medium">
@@ -741,7 +740,7 @@ const sendEmail = (e: React.FormEvent) => {
                 <li><button onClick={() => scrollToSection("services")} className="hover:text-white transition-colors cursor-pointer">Smart Integration</button></li>
               </ul>
             </div>
-            
+
             <div>
               <h4 className="font-semibold text-white mb-6 uppercase tracking-wider text-sm">Company</h4>
               <ul className="space-y-4 text-sm font-medium">
@@ -751,7 +750,7 @@ const sendEmail = (e: React.FormEvent) => {
                 <li><button onClick={() => scrollToSection("contact")} className="hover:text-white transition-colors cursor-pointer">Contact</button></li>
               </ul>
             </div>
-            
+
             <div>
               <h4 className="font-semibold text-white mb-6 uppercase tracking-wider text-sm">Support</h4>
               <ul className="space-y-4 text-sm font-medium">
@@ -762,21 +761,21 @@ const sendEmail = (e: React.FormEvent) => {
               </ul>
             </div>
           </div>
-          
+
           <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-xs font-medium text-slate-600">
             <p>© {new Date().getFullYear()} Hardwired Solutions. All rights reserved.</p>
             <div className="mt-6 md:mt-0">
-              <motion.div 
+              <motion.div
                 className="flex items-center gap-2 group cursor-default text-slate-500 font-medium tracking-tight"
               >
                 <span className="opacity-60 text-[11px] uppercase tracking-[0.15em]">Design & Dev by</span>
-                <a 
-                  href="https://ketanpinto.vercel.app" 
-                  target="_blank" 
+                <a
+                  href="https://noryxstudios.com"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="relative py-1 group/link"
                 >
-                  <span className="text-white hover:text-blue-400 transition-colors duration-300">Ketan Pinto</span>
+                  <span className="text-white hover:text-blue-400 transition-colors duration-300">Noryx Studios</span>
                   {/* Elegant underline animation */}
                   <div className="absolute -bottom-0.5 left-0 right-0 h-px bg-blue-500/40 scale-x-0 group-hover/link:scale-x-100 transition-transform duration-500 origin-left" />
                 </a>
